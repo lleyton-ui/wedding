@@ -1,0 +1,157 @@
+/* --- Global App Container Alignment (Centered Below) --- */
+.App {
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+  
+  /* CUSTOM GRADIENT BACKGROUND: Orange fading to Blue */
+  background: linear-gradient(to bottom, #ff9800 0%, #81d4fa 100%); 
+  
+  min-height: 100vh;
+  min-width: 100vw;
+  
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  
+  /* Pushes content 15% down from the top edge */
+  padding-top: 15vh; 
+}
+
+/* --- Rain Effect Wrapper (Covers the entire screen, but blocks clicks) --- */
+.rain-effect-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none; /* Blocks clicks on the rain itself */
+}
+
+/* --- Raining Item Styles --- */
+.raining-item {
+  position: absolute;
+  color: #ff007f; /* Bright pink/red for the falling items */
+  z-index: 11; 
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* --- Keyframe Animation for Falling --- */
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg); 
+    opacity: 0.5;
+  }
+}
+
+/* --- Proposal Box Container (The Content Box) --- */
+.container {
+  padding: 40px;
+  border-radius: 15px;
+  /* Semi-transparent white background (75% opaque) */
+  background-color: rgba(255, 255, 255, 0.75); 
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  max-width: 600px;
+  width: 90%;
+  z-index: 20; /* Ensures it sits above the rain wrapper */
+  position: relative; 
+  
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 5vh; 
+  text-align: center; 
+  
+  /* 🚨 CRITICAL FIX: Allows clicks on elements inside this container */
+  pointer-events: auto; 
+}
+
+/* --- Proposal Elements --- */
+
+.main-question {
+  color: #d81b60; /* Deep pink for emphasis */
+  font-size: 3em;
+  margin-bottom: 30px;
+}
+
+.emoji-display {
+  margin-bottom: 30px;
+  font-size: 6em; 
+  display: block;
+}
+
+/* --- Buttons Container and Base Button Style --- */
+.buttons-container {
+  display: flex;
+  justify-content: center; 
+  margin-top: 40px;
+  flex-wrap: wrap; 
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  margin: 10px;
+  min-width: 120px;
+}
+
+/* 🟢 YES Button Color */
+.yes-button {
+  background-color: #4caf50; /* Green */
+  color: white;
+}
+
+/* 🟠 NO Button Color */
+.no-button {
+  background-color: #ff9800; /* Orange/Gold */
+  color: white;
+}
+
+/* --- NEW: Spotify Button Style --- */
+.spotify-button {
+  background-color: #1DB954; /* Spotify Green */
+  color: white;
+  padding: 12px 25px;
+  font-size: 1.2em;
+  margin-top: 30px;
+  border-radius: 50px; /* Makes it pill-shaped */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+}
+
+.spotify-button:hover {
+  transform: scale(1.05);
+}
+
+/* --- Accepted View Styling --- */
+.accepted-view {
+  /* Semi-transparent background for the accepted state */
+  background-color: rgba(255, 255, 255, 0.75); 
+  text-align: center; 
+}
+
+.accepted-text {
+  color: #2e7d32;
+  font-size: 4em;
+  animation: pulse 1s infinite;
+}
+
+.accepted-message {
+  color: #388e3c;
+  font-size: 1.5em;
+}
+
+/* Simple animation for the accepted text */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
